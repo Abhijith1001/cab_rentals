@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import type { NavLink } from "@/config/navigation";
 import { cn } from "@/lib/format";
 
@@ -12,20 +12,30 @@ import { cn } from "@/lib/format";
  * plain links in tab order. Closes on Escape, outside click, focus leaving,
  * and navigation.
  */
-export function NavDisclosure({
-  label,
-  links,
-  columns = 1,
-}: {
+type Props = {
   label: string;
   links: NavLink[];
   columns?: 1 | 2;
-}) {
+};
+
+/** The current address is read inside Suspense; see NavLinks. */
+export function NavDisclosure(props: Props) {
+  return (
+    <Suspense fallback={<Disclosure {...props} pathname="" />}>
+      <CurrentDisclosure {...props} />
+    </Suspense>
+  );
+}
+
+function CurrentDisclosure(props: Props) {
+  return <Disclosure {...props} pathname={usePathname()} />;
+}
+
+function Disclosure({ label, links, columns = 1, pathname }: Props & { pathname: string }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
   const [lastPath, setLastPath] = useState(pathname);
 
   // Close after navigation (adjusting state during render, not in an effect).
@@ -53,7 +63,7 @@ export function NavDisclosure({
     };
   }, [open]);
 
-  const active = links.some((l) => pathname.startsWith(l.href));
+  const active = pathname !== "" && links.some((l) => pathname.startsWith(l.href));
 
   return (
     <div

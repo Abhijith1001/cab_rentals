@@ -2,11 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import type { NavLink } from "@/config/navigation";
 import { cn } from "@/lib/format";
 
+/**
+ * The current address is URL data, so it is read inside Suspense: a page
+ * rendered on request for a new address (a fallback shell) gets the links
+ * without the current-page mark, and the mark streams in.
+ */
 export function NavLinks({ links }: { links: NavLink[] }) {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<NavLinksView links={links} pathname="" />}>
+      <CurrentNavLinks links={links} />
+    </Suspense>
+  );
+}
+
+function CurrentNavLinks({ links }: { links: NavLink[] }) {
+  return <NavLinksView links={links} pathname={usePathname()} />;
+}
+
+function NavLinksView({ links, pathname }: { links: NavLink[]; pathname: string }) {
   return (
     <>
       {links.map((link) => {

@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import type { NavLink } from "@/config/navigation";
 import { buttonClasses } from "@/components/ui/button";
@@ -12,17 +12,27 @@ import { buttonClasses } from "@/components/ui/button";
  * Below 1024px. Uses a modal <dialog>, which traps focus, closes on Escape
  * and returns focus to the menu button natively.
  */
-export function MobileNav({
-  primary,
-  more,
-  cities,
-}: {
+type Props = {
   primary: NavLink[];
   more: NavLink[];
   cities: NavLink[];
-}) {
+};
+
+/** The current address is read inside Suspense; see NavLinks. */
+export function MobileNav(props: Props) {
+  return (
+    <Suspense fallback={<MobileNavView {...props} pathname="" />}>
+      <CurrentMobileNav {...props} />
+    </Suspense>
+  );
+}
+
+function CurrentMobileNav(props: Props) {
+  return <MobileNavView {...props} pathname={usePathname()} />;
+}
+
+function MobileNavView({ primary, more, cities, pathname }: Props & { pathname: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
 
   const close = () => dialogRef.current?.close();
 
