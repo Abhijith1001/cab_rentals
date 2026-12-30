@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Self-drive car and bike rental (frontend)
 
-## Getting Started
+Next.js App Router, TypeScript and Tailwind. **Frontend only:** listings, prices, availability and accounts come from typed sample data; sign-in, vehicle holds, payments and uploads are simulated in the browser.
 
-First, run the development server:
+Business name, cities, phone and email are placeholders in `src/config/business.ts`.
+
+Photos are licensed from Pexels and Wikimedia Commons and load straight from their CDNs (`src/data/photos.ts`, `src/lib/image-loader.ts`). Every photo is credited on `/image-credits`.
+
+## Plan
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Sitemap, data model, booking states | Approved |
+| 1 | Design system and public pages | In review |
+| 2 | Search and booking flow | Not started |
+| 3 | Accounts and payments (demo) | Not started |
+| 4 | Admin (demo) | Not started |
+| 5 | Tests and deployment | Not started |
+
+## Docs
+
+- [01 · Sitemap](docs/01-sitemap.md)
+- [02 · Data model](docs/02-data-model.md)
+- [03 · Booking states](docs/03-booking-states.md)
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Netlify, configured in `netlify.toml`. Set `NEXT_PUBLIC_SITE_URL` to the live address if it changes.

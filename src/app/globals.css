@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Design tokens. Brand colours come from the brief; the extra shades were
+ * added for WCAG 2.2 AA:
+ *   accent #0F9F8F is 3.29:1 on white, so it is used for graphics and as a
+ *   background under ink text (4.88:1). Teal text uses accent-strong (5.22:1).
+ *   Form controls use border-strong (3.67:1) for a visible boundary.
+ */
+/*
+ * A soft dark cloud behind text laid over a photo. Its core is 84% ink, so
+ * white text stays above 7:1 and teal (accent-on-dark) above 4.5:1 whatever
+ * the photo shows, while the rest of the photo stays visible.
+ */
+@utility photo-scrim {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -4rem -4.5rem;
+    z-index: -1;
+    border-radius: 5rem;
+    background-color: color-mix(in oklab, var(--color-ink) 84%, transparent);
+    filter: blur(40px);
+    pointer-events: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-primary: #3730a3;
+  --color-primary-hover: #2c2689;
+  --color-primary-soft: #eef0fb;
+  --color-primary-muted: #c7cbf5;
+  --color-accent: #0f9f8f;
+  --color-accent-strong: #0b7a6e;
+  /* Teal text over dark photo overlays: 4.8:1 on the lightest overlay we use. */
+  --color-accent-on-dark: #5fd8c9;
+  --color-accent-soft: #e3f5f2;
+  --color-ink: #1b1f3b;
+  --color-ink-muted: #4b5275;
+  --color-border: #dce1ee;
+  --color-border-strong: #7a84a8;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fff4e0;
+  --color-success: #0b7a6e;
+  --color-success-soft: #e3f5f2;
+
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --container-site: 1240px;
+  --default-transition-duration: 200ms;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-primary-muted);
+  }
+}
+
+/* Long-form copy: blog articles, legal drafts, city intros. */
+@layer components {
+  .prose-copy {
+    max-width: 70ch;
+    color: var(--color-ink);
+  }
+  .prose-copy > * + * {
+    margin-top: 1rem;
+  }
+  .prose-copy h2 {
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .prose-copy h3 {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .prose-copy ul,
+  .prose-copy ol {
+    padding-left: 1.5rem;
+  }
+  .prose-copy ul {
+    list-style: disc;
+  }
+  .prose-copy ol {
+    list-style: decimal;
+  }
+  .prose-copy li + li {
+    margin-top: 0.5rem;
+  }
+  .prose-copy a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-copy strong {
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

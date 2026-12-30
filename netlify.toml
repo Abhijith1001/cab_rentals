@@ -1,0 +1,9 @@
+# Netlify detects Next.js and adds its Next.js runtime automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Used for canonical URLs, the sitemap and structured data. Not a secret.
+  NEXT_PUBLIC_SITE_URL = "https://cabrentals-project.netlify.app"
